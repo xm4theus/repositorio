@@ -13,6 +13,7 @@ CARDS_DIR = os.path.join(BASE_DIR, 'static', 'cards')
 def get_card_image(filename):
     return send_from_directory(CARDS_DIR, filename)
 
+"""
 @app.route('/duelar', methods=['POST'])
 def duelar():
     data = request.json
@@ -42,6 +43,35 @@ def duelar():
     return jsonify({
         "mensagem": logica,
         "dano_lp": dano,
+        "perdedor": perdedor
+    })
+"""
+# Mantenha as importações e a rota de imagens igual.
+# Na rota /duelar, use esta lógica:
+
+@app.route('/duelar', methods=['POST'])
+def duelar():
+    data = request.json
+    atacante = data['atacante']
+    defensor = data['defensor']
+
+    dano = atacante['atk'] - defensor['atk']
+    perdedor = None
+    mensagem = ""
+
+    if dano > 0:
+        perdedor = "defensor"
+        mensagem = f"{atacante['nome']} venceu!"
+    elif dano < 0:
+        perdedor = "atacante"
+        mensagem = f"{defensor['nome']} venceu!"
+    else:
+        perdedor = "ambos"
+        mensagem = "Ambos se destruíram!"
+
+    return jsonify({
+        "mensagem": mensagem,
+        "dano_lp": abs(dano),
         "perdedor": perdedor
     })
 

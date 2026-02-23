@@ -57,3 +57,5 @@ def calcular_resultado_duelo(atacante, defensor):
             # Nota: A carta atacante NÃO é destruída se bater em uma defesa maior, apenas leva dano.
 
     return resultado
+
+
